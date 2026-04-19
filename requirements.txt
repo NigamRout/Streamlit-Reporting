@@ -1,0 +1,6 @@
+toml
+pandas
+altair
+streamlit
+python-dotenv
+mysql-connector-python

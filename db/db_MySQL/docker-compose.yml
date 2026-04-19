@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: hr-mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root_secret_password
+      MYSQL_DATABASE: hr
+      MYSQL_USER: mysql
+      MYSQL_PASSWORD: mysql_secret_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./init-db.sh:/init-db.sh
+      - ./hr-schema-mysql.sql:/hr-schema-mysql.sql
+    command: |
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
